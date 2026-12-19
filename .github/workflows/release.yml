@@ -1,0 +1,111 @@
+# Copyright (c) 2026 Ivo Modrinić
+# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run CLI tests
+        working-directory: cli
+        run: |
+          pip install -r requirements.txt
+          python3 -m pytest -v
+
+      - name: Compute version
+        id: version
+        run: |
+          VERSION="v$(date -u +%Y.%m.%d).${{ github.run_number }}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Package CLI
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          PKG="bm-tg-profiler-cli-$VERSION"
+          mkdir -p "dist/$PKG"
+          cp cli/bm_client.py cli/bm_profile.py cli/logger.py cli/example_profile.json "dist/$PKG/"
+          cp -r cli/profiles "dist/$PKG/"
+          grep -i '^requests' cli/requirements.txt > "dist/$PKG/requirements.txt"
+          cp LICENSE README.md "dist/$PKG/"
+          cat > "dist/$PKG/RUN.md" <<EOF
+          # BrandMeister Talk Group Profile Manager: CLI ($VERSION)
+
+          Requires Python 3.8+.
+
+          \`\`\`bash
+          cd $PKG
+          python3 -m venv .venv
+          source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
+          pip install -r requirements.txt
+          python3 bm_profile.py --token YOUR_API_TOKEN --device_id YOUR_DEVICE_ID --slot 0 --profile_file profiles/minimal.json
+          \`\`\`
+
+          Add \`--plain-print\` for output without colors and emojis.
+          Profiles are JSON files of the form \`{"static_groups": [91, 260]}\`; see \`example_profile.json\` and \`profiles/\`.
+          EOF
+          (cd dist && zip -r "$PKG.zip" "$PKG")
+
+      - name: Package webapp
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          PKG="bm-tg-profiler-webapp-$VERSION"
+          mkdir -p "dist/$PKG"
+          cp -r webapp/. "dist/$PKG/"
+          cp LICENSE README.md MANUAL_EN.md MANUAL_PL.md "dist/$PKG/"
+          cat > "dist/$PKG/RUN.md" <<EOF
+          # BrandMeister Talk Group Profile Manager: Web interface ($VERSION)
+
+          No installation or build needed. The app runs entirely in your browser
+          and talks directly to the BrandMeister API.
+
+          Option 1: open \`index.html\` in your browser.
+
+          Option 2 (recommended): serve it locally, then open http://localhost:8000
+
+          \`\`\`bash
+          cd $PKG
+          python3 -m http.server 8000
+          \`\`\`
+
+          See \`MANUAL_EN.md\` / \`MANUAL_PL.md\` for usage.
+          EOF
+          (cd dist && zip -r "$PKG.zip" "$PKG")
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bm-tg-profiler-${{ steps.version.outputs.version }}
+          path: dist/*.zip
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$VERSION" dist/*.zip \
+            --target "${{ github.sha }}" \
+            --title "$VERSION" \
+            --generate-notes

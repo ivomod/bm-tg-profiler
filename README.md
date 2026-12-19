@@ -211,6 +211,17 @@ cli/
 
 ---
 
+## Releases
+
+Every push to `main` publishes a new [GitHub release](https://github.com/ivomod/bm-tg-profiler/releases) (`vYYYY.MM.DD.N`) with two ready-to-run packages:
+
+- `bm-tg-profiler-cli-<version>.zip`: CLI scripts, example profiles, runtime `requirements.txt`
+- `bm-tg-profiler-webapp-<version>.zip`: the web app plus both manuals
+
+Each package contains a `RUN.md` with instructions for running it locally.
+
+---
+
 ## License
 
 This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for details.
