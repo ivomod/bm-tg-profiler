@@ -194,6 +194,8 @@ html.light .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
 }
 
 .profile-actions { display: flex; gap: 0.4rem; margin-top: 0.75rem; flex-wrap: wrap; }
+.profile-order { display: flex; gap: 0.3rem; margin-top: 0.4rem; }
+.profile-order .btn:disabled { opacity: 0.35; cursor: default; }
 .ml-auto { margin-left: auto; }
 
 /* Steps */

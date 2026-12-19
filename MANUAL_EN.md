@@ -40,6 +40,7 @@ A profile = a name + a list of talk group IDs.
 - **Importing a TG list** in the modal: paste JSON (**Paste** field) or load from a file (**File**) — expected format is a list of IDs or an object with `static_groups`.
 - **Editing a profile**: click a profile in the list, then the edit icon — opens the same modal pre-filled.
 - **Deleting a profile**: use the trash icon on the profile — if the deleted profile was currently selected, the selection is cleared.
+- **Reordering profiles**: the ⤒ / ▲ / ▼ / ⤓ buttons under each profile move it to the top, one step up, one step down, or to the bottom. The order is saved and kept by **Export all**.
 - **Exporting a single profile**: the export icon on the profile saves it as a JSON file.
 - **Export all profiles / Import all profiles**: buttons in the Profiles card toolbar (**Export all** / **Import all**) — work on the whole profile list at once, useful for backup or moving to another computer.
 - **Saving the device's current groups as a profile**: after **View Current Groups** (see below), the **Save as profile** button in the results card creates a new profile from the detected TGs.

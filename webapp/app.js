@@ -240,7 +240,8 @@ function renderProfiles() {
     el.innerHTML = `<div class="empty"><div class="icon">📋</div>${lines[0]}${lines[1] ? `<br>${lines[1]}` : ''}</div>`;
     return;
   }
-  el.innerHTML = profiles.map(p => `
+  const last = profiles.length - 1;
+  el.innerHTML = profiles.map((p, i) => `
     <div class="profile-item ${p.id === selectedId ? 'selected' : ''}" onclick="selectProfile('${p.id}')">
       <div class="profile-name">${esc(p.name)}</div>
       <div class="profile-meta">${tgCountLabel(p.groups.length)}</div>
@@ -253,6 +254,12 @@ function renderProfiles() {
         <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();exportProfile('${p.id}')">${t('btn_export')}</button>
         <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();deleteProfile('${p.id}')">${t('btn_delete')}</button>
         <button class="btn btn-primary btn-sm ml-auto" onclick="event.stopPropagation();quickApply('${p.id}')">${t('btn_quick_apply')}</button>
+      </div>
+      <div class="profile-order">
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_top')}" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','top')">⤒</button>
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_up')}" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','up')">▲</button>
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_down')}" ${i === last ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','down')">▼</button>
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_bottom')}" ${i === last ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','bottom')">⤓</button>
       </div>
     </div>
   `).join('');
@@ -366,6 +373,16 @@ function deleteProfile(id) {
   }
   persist(); renderProfiles();
   toast(t('toast_profile_deleted'), 'ok');
+}
+
+function moveProfile(id, where) {
+  const i = profiles.findIndex(p => p.id === id);
+  if (i < 0) return;
+  const to = { up: i - 1, down: i + 1, top: 0, bottom: profiles.length - 1 }[where];
+  if (to === undefined || to < 0 || to >= profiles.length || to === i) return;
+  const [p] = profiles.splice(i, 1);
+  profiles.splice(to, 0, p);
+  persist(); renderProfiles();
 }
 
 function exportProfile(id) {
