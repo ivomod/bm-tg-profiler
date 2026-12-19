@@ -52,6 +52,8 @@ Profil = nazwa + lista ID talk groupów.
 3. Po potwierdzeniu aplikacja wykonuje sekwencję 5 kroków opisaną w sekcji 1, pokazując postęp na pięciu kropkach (Delete → Drop dynamic → Drop call → Reset → Add) oraz w logu z dokładnymi znacznikami czasu.
 4. Status widoczny jako badge: **idle → running → ok/err**.
 
+Ustawienie pojedynczej grupy: karta **Pojedyncza grupa** nad Profilami pokazuje wszystkie talk groupy ze wszystkich profili, bez duplikatów, posortowane numerycznie. Lista odświeża się przy każdej zmianie profili. Kliknij TG, potwierdź, a aplikacja wykona tę samą sekwencję 5 kroków z tą TG jako jedyną grupą statyczną na wybranym slocie. Zaznaczenie profilu się nie zmienia.
+
 Dodatkowe przyciski w karcie Apply:
 - **View Current Groups** — pobiera i pokazuje aktualne statyczne talk groupy na wybranym slocie (z nazwami, jeśli są w cache'u).
 - **Clear Slot** — usuwa wszystkie statyczne grupy z wybranego slotu bez dodawania nowych (z potwierdzeniem przed akcją).

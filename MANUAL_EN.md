@@ -52,6 +52,8 @@ A profile = a name + a list of talk group IDs.
 3. After confirming, the app runs the 5-step sequence from section 1, showing progress on five dots (Delete → Drop dynamic → Drop call → Reset → Add) plus a timestamped activity log.
 4. Status is shown as a badge: **idle → running → ok/err**.
 
+Setting a single talk group: the **Single Talk Group** card above Profiles lists every talk group from all profiles, without duplicates, sorted by number. The list refreshes each time profiles change. Click a TG, confirm, and the same 5-step sequence runs with that TG as the only static group on the selected slot. The profile selection stays as it was.
+
 Other buttons in the Apply card:
 - **View Current Groups** — fetches and shows the current static talk groups on the selected slot (with names, if cached).
 - **Clear Slot** — removes all static groups from the selected slot without adding new ones (asks for confirmation first).

@@ -185,6 +185,8 @@ html.light .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
   padding: 0.15rem 0.45rem; font-size: 0.72rem; font-family: monospace;
   display: inline-flex; align-items: center; gap: 0.25rem;
 }
+.tag-btn { cursor: pointer; }
+.tag-btn:hover { background: rgba(59,130,246,0.2); border-color: var(--accent); }
 .tag-x { cursor: pointer; opacity: 0.6; font-size: 0.85rem; line-height: 1; }
 .tag-x:hover { opacity: 1; color: var(--error); }
 .tg-name {

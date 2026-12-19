@@ -234,6 +234,7 @@ function tgCountLabel(n) {
 }
 
 function renderProfiles() {
+  renderSingleTgs();
   const el = document.getElementById('profileList');
   if (!profiles.length) {
     const lines = t('profile_empty').split('\n');
@@ -266,6 +267,25 @@ function renderProfiles() {
 
   const allGroups = [...new Set(profiles.flatMap(p => p.groups))];
   prefetchAndRender(allGroups, renderProfiles);
+}
+
+// ── Single talk group ──────────────────────────────────────────────────────
+function allProfileTgs() {
+  return [...new Set(profiles.flatMap(p => p.groups).map(Number))]
+    .filter(n => Number.isInteger(n) && n > 0)
+    .sort((a, b) => a - b);
+}
+
+function renderSingleTgs() {
+  const el = document.getElementById('singleTgList');
+  const tgs = allProfileTgs();
+  el.innerHTML = tgs.length
+    ? tgs.map(g => `<button class="tag tag-btn" title="${esc(t('title_single_tg', { id: g }))}" onclick="confirmSingleTg(${g})">${tgLabel(g)}</button>`).join('')
+    : `<div class="empty">${t('single_tg_empty')}</div>`;
+}
+
+function confirmSingleTg(tg) {
+  openConfirm({ name: `TG ${tg}`, groups: [tg] }, 'single_confirm_msg', { id: tg });
 }
 
 function selectProfile(id) {
@@ -548,31 +568,35 @@ async function clearSlot() {
 }
 
 function confirmApply() {
+  const profile = profiles.find(p => p.id === selectedId);
+  if (!profile) { toast(t('err_no_profile'), 'err'); return; }
+  openConfirm(profile, 'confirm_msg', { name: profile.name, count: tgCountLabel(profile.groups.length) });
+}
+
+// target = { name, groups }; msgKey/vars build the confirmation text
+function openConfirm(target, msgKey, vars) {
   if (busy) return;
   const { deviceId, token, slot } = getConn();
   if (!deviceId || !token) { toast(t('err_no_device_token'), 'err'); return; }
-  const profile = profiles.find(p => p.id === selectedId);
-  if (!profile) { toast(t('err_no_profile'), 'err'); return; }
 
   const slotLabel = slot === 0 ? t('slot_0') : `Slot ${slot}`;
-  document.getElementById('confirmMsg').innerHTML =
-    `Profile <strong>${profile.name}</strong> — ${tgCountLabel(profile.groups.length)} on <strong>${slotLabel}</strong>.`;
+  const safe = Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, `<strong>${esc(v)}</strong>`]));
+  document.getElementById('confirmMsg').innerHTML = t(msgKey, { ...safe, slot: `<strong>${esc(slotLabel)}</strong>` });
 
   const modal = document.getElementById('confirmModal');
   modal.style.display = 'flex';
   const okBtn = document.getElementById('confirmOkBtn');
-  okBtn.onclick = () => { closeConfirm(); applyProfile(); };
+  okBtn.onclick = () => { closeConfirm(); applyProfile(target); };
 }
 
 function closeConfirm() {
   document.getElementById('confirmModal').style.display = 'none';
 }
 
-async function applyProfile() {
+async function applyProfile(profile) {
   if (busy) return;
   const { deviceId, token, slot } = getConn();
   if (!deviceId || !token) { toast(t('err_no_device_token'), 'err'); return; }
-  const profile = profiles.find(p => p.id === selectedId);
   if (!profile) { toast(t('err_no_profile'), 'err'); return; }
 
   busy = true;

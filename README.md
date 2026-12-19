@@ -55,6 +55,8 @@ It runs entirely in your browser and calls the BrandMeister API directly. Your A
   4. Reset connection
   5. Set new static groups
 
+- **Single Talk Group** — Pick any one talk group from the unique, sorted list of all TGs across your profiles and set it as the only static group on the selected slot (same 5-step sequence).
+
 - **View Current Groups** — Inspect which static groups are active on the selected slot without applying any changes.
 
 - **Save as Profile** — Snapshot the device's current static groups into a new named profile directly from the Current Groups panel.
