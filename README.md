@@ -46,7 +46,7 @@ It runs entirely in your browser and calls the BrandMeister API directly. Your A
 
   Settings are persisted in `localStorage` and restored on every visit. Default time slot is **Slot 0 (simplex)**.
 
-- **Profile Manager** — Create and manage multiple named profiles, each containing a list of talk group numbers. Profiles are stored in `localStorage`.
+- **Profile Manager** — Create and manage multiple named profiles, each containing a list of talk group numbers. Reorder them with the ⏫ / ⬆️ / ⬇️ / ⏬ buttons. Profiles and their order are stored in `localStorage`.
 
 - **One-click Apply** — Selecting a profile and clicking Apply runs the full 5-step sequence with a live progress tracker and timestamped activity log. Groups on other slots are left untouched:
   1. Delete static groups on the selected slot
@@ -79,6 +79,7 @@ It runs entirely in your browser and calls the BrandMeister API directly. Your A
 4. Click **Save Settings**.
 5. Create a profile with **+ New** in the Profiles panel and add talk group numbers.
 6. Click **▶ Apply** next to a profile (or select it and click **Apply Profile**) to push it to your device.
+7. To use just one talk group, click it in the **Single Talk Group** panel and confirm.
 
 ### Source
 
