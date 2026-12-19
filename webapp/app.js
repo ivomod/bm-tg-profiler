@@ -256,10 +256,10 @@ function renderProfiles() {
         <button class="btn btn-primary btn-sm ml-auto" onclick="event.stopPropagation();quickApply('${p.id}')">${t('btn_quick_apply')}</button>
       </div>
       <div class="profile-order">
-        <button class="btn btn-secondary btn-sm" title="${t('title_move_top')}" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','top')">⤒</button>
-        <button class="btn btn-secondary btn-sm" title="${t('title_move_up')}" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','up')">▲</button>
-        <button class="btn btn-secondary btn-sm" title="${t('title_move_down')}" ${i === last ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','down')">▼</button>
-        <button class="btn btn-secondary btn-sm" title="${t('title_move_bottom')}" ${i === last ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','bottom')">⤓</button>
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_top')}" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','top')">⏫</button>
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_up')}" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','up')">⬆️</button>
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_down')}" ${i === last ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','down')">⬇️</button>
+        <button class="btn btn-secondary btn-sm" title="${t('title_move_bottom')}" ${i === last ? 'disabled' : ''} onclick="event.stopPropagation();moveProfile('${p.id}','bottom')">⏬</button>
       </div>
     </div>
   `).join('');

@@ -40,7 +40,7 @@ Profil = nazwa + lista ID talk groupów.
 - **Import listy TG** w modalu: można wkleić JSON (pole **Paste**) albo wczytać z pliku (**File**) — oczekiwany format to lista ID lub obiekt z `static_groups`.
 - **Edycja profilu**: kliknij profil na liście, potem ikonę edycji — otwiera ten sam modal z wypełnionymi danymi.
 - **Usuwanie profilu**: z listy profili (ikona kosza) — jeśli usuwany profil był aktualnie wybrany, selekcja jest czyszczona.
-- **Zmiana kolejności profili**: przyciski ⤒ / ▲ / ▼ / ⤓ pod każdym profilem przenoszą go na górę, o jedną pozycję wyżej, o jedną niżej lub na dół. Kolejność jest zapisywana i zachowywana przy **Export all**.
+- **Zmiana kolejności profili**: przyciski ⏫ / ⬆️ / ⬇️ / ⏬ pod każdym profilem przenoszą go na górę, o jedną pozycję wyżej, o jedną niżej lub na dół. Kolejność jest zapisywana i zachowywana przy **Export all**.
 - **Export pojedynczego profilu**: ikona eksportu przy profilu — zapisuje go jako plik JSON.
 - **Export wszystkich profili / Import wszystkich profili**: przyciski w toolbarze karty Profiles (**Export all** / **Import all**) — operują na całej liście profili na raz, przydatne do backupu/przenoszenia na inny komputer.
 - **Zapisanie aktualnych grup urządzenia jako profilu**: po **View Current Groups** (patrz niżej) przycisk **Save as profile** w karcie wyników tworzy nowy profil z aktualnie wykrytych TG.
